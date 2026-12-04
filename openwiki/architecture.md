@@ -34,10 +34,10 @@ sources:
     resource: repo://libs/partners/README.md
   - id: openwiki-source-7da6afe7fe64c6589cf1fed0
     resource: repo://libs/README.md
-generated: { by: "openwiki/0.5.0", at: "2026-12-02T08:22:09.653Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-04T08:16:19.126Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-12-02T08:22:09.653Z
+    at: 2026-12-04T08:16:19.126Z
 ---
 
 ## Overview
@@ -61,7 +61,7 @@ graph TB
     User["User Applications"]
     
     User -->|imports from| LangChain["langchain<br/>(Orchestration & Agents)<br/>v1.5.2"]
-    User -->|may use directly| Core["langchain-core<br/>(Base Abstractions)<br/>v1.8.6"]
+    User -->|may use directly| Core["langchain-core<br/>(Base Abstractions)<br/>v1.9.0"]
     
     LangChain -->|depends on| Core
     LangChain -->|depends on| LangGraph["LangGraph<br/>(State Graph Engine)"]

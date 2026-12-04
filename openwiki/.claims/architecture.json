@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3b74dfc11a7b9f602d6a4d07f00220af05b3cd92947cd55a1d363c0350695889",
+  "pageVersion": "sha256:02e20d85aa8186a22b0670d57aa374f46005a3cf464376eb9b9990d52b919d6a",
   "claims": [
     {
       "id": "claim_d872799ce6874d76b63667fe912b7616",
@@ -26,7 +26,7 @@
     },
     {
       "id": "claim_bf4afec1395b4acbbf413fe2928daab6",
-      "statement": "langchain-core (v1.8.6) provides the stable base abstractions including Runnable protocol, BaseChatModel, message types, tools, prompts, and callbacks.",
+      "statement": "langchain-core (v1.9.0) provides the stable base abstractions including Runnable protocol, BaseChatModel, message types, tools, prompts, and callbacks.",
       "evidence": [
         {
           "resource": "repo://libs/core/langchain_core/language_models/chat_models.py#L1-L80",
@@ -38,7 +38,7 @@
         },
         {
           "resource": "repo://libs/core/pyproject.toml#L23-L23",
-          "version": "repo-lines-v1:sha256:d348dbc793bb4d871043c31e31e62cff61b7601d7cac15c6bf5d1d873cb8342c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM0OGRiYzc5M2JiNGQ4NzEwNDNjMzFlMzFlNjJjZmY2MWI3NjAxZDdjYWMxNWM2YmY1ZDFkODczY2I4MzQyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM0OGRiYzc5M2JiNGQ4NzEwNDNjMzFlMzFlNjJjZmY2MWI3NjAxZDdjYWMxNWM2YmY1ZDFkODczY2I4MzQyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRmYWFiMzNiMmUzYTUwMTM3NmZlODIxNDNkNzBmNmVkYjMyNWI4YWMzYWI5MDUwYTg0OTgwN2ZmM2FhZGI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQyNGE4M2M2NzViYjUwMTAwMmFkN2YxZmNmYTA4OGFiM2FmZjUwNTQyZjBjNjI2Mzg3NDE4NGQ4YjQ2OTA3NCJ9"
+          "version": "repo-lines-v1:sha256:7178dabc15286db8203b2a7d48e21e0c0de209176ed87cf0d6a06db467be458b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3OGRhYmMxNTI4NmRiODIwM2IyYTdkNDhlMjFlMGMwZGUyMDkxNzZlZDg3Y2YwZDZhMDZkYjQ2N2JlNDU4YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzE3OGRhYmMxNTI4NmRiODIwM2IyYTdkNDhlMjFlMGMwZGUyMDkxNzZlZDg3Y2YwZDZhMDZkYjQ2N2JlNDU4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRmYWFiMzNiMmUzYTUwMTM3NmZlODIxNDNkNzBmNmVkYjMyNWI4YWMzYWI5MDUwYTg0OTgwN2ZmM2FhZGI3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWQyNGE4M2M2NzViYjUwMTAwMmFkN2YxZmNmYTA4OGFiM2FmZjUwNTQyZjBjNjI2Mzg3NDE4NGQ4YjQ2OTA3NCJ9"
         }
       ]
     },
@@ -149,6 +149,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-12-02T08:22:09.653Z"
+    "at": "2026-12-04T08:16:19.126Z"
   }
 }

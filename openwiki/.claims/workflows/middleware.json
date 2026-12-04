@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:85dc1c9daa2eb876a61cc06b243e2a2f5255e436e250a0486b3e9ad216ce08d5",
+  "pageVersion": "sha256:6039e4e66f6bca69bf5989195cb2d3afa9a66b625f230a8e99e8e96159b4a01b",
   "claims": [
     {
       "id": "claim_fc612ca95e764c84b4bd1c6e12a8536a",
@@ -154,11 +154,15 @@
     },
     {
       "id": "claim_e37d2a78529b4f478f44b532dac90c46",
-      "statement": "Anthropic-specific middleware includes AnthropicPromptCachingMiddleware for caching conversation prefixes to reduce API latency and cost, ClaudeBashToolMiddleware for exposing native bash tool (bash_20250124) with sandboxing, and StateFileSearchMiddleware providing Glob and Grep search tools over state-based files.",
+      "statement": "Anthropic-specific middleware includes AnthropicPromptCachingMiddleware for caching conversation prefixes to reduce API latency and cost, ClaudeBashToolMiddleware for exposing native bash tool (bash_20250124) with sandboxing, StateFileSearchMiddleware providing Glob and Grep search tools over state-based files, AnthropicPauseTurnMiddleware for continuing paused server-tool turns, and text editor/memory middleware (StateClaudeTextEditorMiddleware, StateClaudeMemoryMiddleware, FilesystemClaudeTextEditorMiddleware, FilesystemClaudeMemoryMiddleware) for managing virtual files and long-term agent context.",
       "evidence": [
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/__init__.py",
-          "version": "repo-file-v1:sha256:0dc62ec44fed335cf594ed243d8e887731e07441b13a70386be0176fac3641a0"
+          "version": "repo-file-v1:sha256:734b62300618415e2325bc22e02bc08626870e2c793d499b4f3c73fabfb7a33c"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/anthropic_tools.py#L86-L93",
+          "version": "repo-lines-v1:sha256:61d2a487d2e679a5ede04451fe7a8dbc9c311aeee0c58af6d14cfb5828f752a4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk4NzZiZmIwNjUyYTlhMDRlYzcxYTcwOGM2NWQ5NjM4YzE4ZTFjZDAxM2NmODliYWE1MTU2ZDJlZTczYWZlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDczZDBkZjMwYmY0MWFkOWI2ZTIyZjM4ZjAyZGJhN2Q0MjBmM2VlNDFiOTcxNWY0ZWZiOGQwYWQ4NTJjNjVhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDcyMjMxMDZmZDg3NDJiNzBlYTIzM2Y5ZGMzNTlmNGIwMmJiYjA2OWI3MjgzZWVmNzYyNDk5NTE2YmQ3YjljOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODYzNTQ2OTA1YWUyZjM1MDk1MzUzMWNhZDdhYjAwNGFiODgwYzMwZjA0MmE3MzQ5ZDRhNDRkM2Q3MTRmMmZhYiJ9"
         },
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/bash.py#L19-L82",
@@ -167,6 +171,10 @@
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/file_search.py#L89-L115",
           "version": "repo-lines-v1:sha256:08889c002c3ac381c46a33e05ca3081431a4eaa94ebaf8fb7844d44b072839c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyOTk3ZjYwNTQ2ZDE1MzY2Y2NiZTlhMzVmOWI4ZDI3ZDE3NGJkODBjMzNmMzFhYjBhYjUzMWVlMGM0MGY5ZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkYzk0NWE2N2EyNzE1Zjc0Y2Q3Mjk0Yzk1NDJkMzg2NWVlMzAxY2YzNTFmNzEwODg5Njg3ZDNkMmE3MzFlMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwZTIyM2QzNzA5ZGVkMTdkY2I4YTZiZmEzNjYxNmFlMzZiYmQ4ZTExNmFjNDgyYjU4ZGMzMTQ5NDZjM2ZiMGEifQ"
+        },
+        {
+          "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py#L68-L102",
+          "version": "repo-lines-v1:sha256:97ddb3ac8ffd1487cf2db288652fd4d5054635d353458f695bb321e61a40c6b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzOWIxNzI2MTAyMDE4ODAwMDBmYmI3ODRmMTY4N2U1ZGZkMTVmOWExZTFjOTk1MzQyYTIzOGZhZDk0MzZkZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZWY2ZDQ3NjI3Yzk4YzFjYWFkYTM4MDMzZDQzZTEyYzE5YTA3OTNiN2E5OTNjNWUwYTdmZDdlNjRiMmNmNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxOGFlMDAzNjJjOTVlZDRkNGQzYWI5MmUwYjc1NThkMjA5NTdlZGJhNDY2ZTY0YjE1ZjAwZjI3MGNmMDFkZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmNjNkZGFjN2FjYzVhYjc3ZTRkNTQ3NWFhZTk0ZmU3MDliYzZjMTk4NmViMDliZjAzZWNlZTQ2YzgxZjA4MTMifQ"
         },
         {
           "resource": "repo://libs/partners/anthropic/langchain_anthropic/middleware/prompt_caching.py#L47-L150",
@@ -211,6 +219,6 @@
   ],
   "verification": {
     "by": "openwiki/0.5.0",
-    "at": "2026-11-18T08:17:15.497Z"
+    "at": "2026-12-04T08:16:19.126Z"
   }
 }

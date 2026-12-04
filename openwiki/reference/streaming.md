@@ -12,10 +12,10 @@ sources:
     resource: repo://libs/core/langchain_core/language_models/chat_models.py
   - id: openwiki-source-77dc1fb726463969f9d53658
     resource: repo://libs/core/langchain_core/messages/ai.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-13T08:16:35.902Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-04T08:16:19.126Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-24T08:17:18.845Z
+    at: 2026-12-04T08:16:19.126Z
 ---
 
 ## Overview
@@ -34,7 +34,7 @@ The streaming system centers on three concerns:
 
 ### BaseChatModel.stream()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L770-L898`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L795-L927`
 
 Synchronous streaming entry point that yields `AIMessageChunk` objects as they are produced by the model.
 
@@ -72,7 +72,7 @@ def stream(
 
 ### BaseChatModel.astream()
 
-**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L901-L1033`
+**Location**: `repo://libs/core/langchain_core/language_models/chat_models.py#L930-L1066`
 
 Asynchronous variant of `stream()`, mirroring the synchronous logic but using async/await and `AsyncCallbackManager`.
 

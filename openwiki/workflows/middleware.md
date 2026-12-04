@@ -18,12 +18,14 @@ sources:
     resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/bash.py
   - id: openwiki-source-c0cf139319b8143cbff81996
     resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/file_search.py
+  - id: openwiki-source-ad44edf4e80546fdb276644b
+    resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/pause_turn.py
   - id: openwiki-source-c62e502917422540257fa9b7
     resource: repo://libs/partners/anthropic/langchain_anthropic/middleware/prompt_caching.py
-generated: { by: "openwiki/0.5.0", at: "2026-11-06T08:17:28.425Z" }
+generated: { by: "openwiki/0.5.0", at: "2026-12-04T08:16:19.126Z" }
 verified:
   - by: openwiki/0.5.0
-    at: 2026-11-18T08:17:15.497Z
+    at: 2026-12-04T08:16:19.126Z
 ---
 
 # Middleware: Intercepting and Modifying Execution
@@ -839,6 +841,32 @@ agent = create_agent(model, tools=[], middleware=middleware)
 - Search tools provide fast pattern matching (glob) and content search (grep).
 - Works with state-based file storage, enabling multi-turn file management.
 - Designed for coding, data analysis, and document processing tasks.
+
+#### `AnthropicPauseTurnMiddleware`
+
+Automatically continues agent turns when Anthropic's server tools pause execution with `stop_reason: "pause_turn"`.
+
+```python
+from langchain_anthropic import ChatAnthropic
+from langchain_anthropic.middleware import AnthropicPauseTurnMiddleware
+from langchain.agents import create_agent
+
+agent = create_agent(
+    model=ChatAnthropic(
+        model="claude-sonnet-5-5", 
+        reuse_last_container=True
+    ),
+    tools=[{"type": "web_search_20260209", "name": "web_search"}],
+    middleware=[AnthropicPauseTurnMiddleware(max_continuations=5)],
+)
+```
+
+**Key features:**
+- Detects when Anthropic server tools (e.g., web search, web fetch) pause a turn mid-execution.
+- Sends paused responses back to continue the same turn until completion.
+- Keeps all responses (paused + final) in conversation order.
+- Raises `PauseTurnLimitExceededError` if a turn remains paused after `max_continuations`.
+- Works seamlessly with other Anthropic models; non-Anthropic models never pause.
 
 #### Memory and File Tools
 
